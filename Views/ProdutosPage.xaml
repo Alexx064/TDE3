@@ -1,0 +1,186 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:models="clr-namespace:GestaoComercialApp.Models"
+             x:Class="GestaoComercialApp.Views.ProdutosPage"
+             Title="Cadastro de Produtos"
+             BackgroundColor="#F5F7FA">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="16" Spacing="16">
+
+            <!-- Formulário de Cadastro / Edição de Produto -->
+            <Border Stroke="#D0D7DE"
+                    StrokeThickness="1"
+                    BackgroundColor="White"
+                    Padding="16"
+                    StrokeShape="RoundRectangle 12">
+                <VerticalStackLayout Spacing="12">
+                    <Label x:Name="LblTituloFormulario"
+                           Text="Novo Produto"
+                           FontSize="20"
+                           FontAttributes="Bold"
+                           TextColor="#1F2937" />
+
+                    <Label x:Name="LblCodigoProduto"
+                           Text="Código: (Automático)"
+                           FontSize="13"
+                           TextColor="#6B7280" />
+
+                    <VerticalStackLayout Spacing="4">
+                        <Label Text="Nome do Produto (máx. 50 caracteres) *"
+                               FontSize="13"
+                               FontAttributes="Bold"
+                               TextColor="#374151" />
+                        <Entry x:Name="TxtNomeProduto"
+                               Placeholder="Ex: Notebook Dell Inspiron"
+                               MaxLength="50"
+                               TextColor="#111827" />
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout Spacing="4">
+                        <Label Text="Tipo / Categoria (máx. 50 caracteres) *"
+                               FontSize="13"
+                               FontAttributes="Bold"
+                               TextColor="#374151" />
+                        <Entry x:Name="TxtTipo"
+                               Placeholder="Ex: Informática / Eletrônicos"
+                               MaxLength="50"
+                               TextColor="#111827" />
+                    </VerticalStackLayout>
+
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                        <VerticalStackLayout Grid.Column="0" Spacing="4">
+                            <Label Text="Preço Unitário (R$) *"
+                                   FontSize="13"
+                                   FontAttributes="Bold"
+                                   TextColor="#374151" />
+                            <Entry x:Name="TxtPreco"
+                                   Placeholder="Ex: 3499,90"
+                                   Keyboard="Numeric"
+                                   TextColor="#111827" />
+                        </VerticalStackLayout>
+
+                        <VerticalStackLayout Grid.Column="1" Spacing="4">
+                            <Label Text="Qtd. em Estoque *"
+                                   FontSize="13"
+                                   FontAttributes="Bold"
+                                   TextColor="#374151" />
+                            <Entry x:Name="TxtQtdEstoque"
+                                   Placeholder="Ex: 15"
+                                   Keyboard="Numeric"
+                                   TextColor="#111827" />
+                        </VerticalStackLayout>
+                    </Grid>
+
+                    <Grid ColumnDefinitions="*,*,*" ColumnSpacing="8" Margin="0,8,0,0">
+                        <Button Grid.Column="0"
+                                x:Name="BtnSalvar"
+                                Text="Salvar"
+                                BackgroundColor="#059669"
+                                TextColor="White"
+                                FontAttributes="Bold"
+                                Clicked="OnSalvarClicked" />
+
+                        <Button Grid.Column="1"
+                                x:Name="BtnLimpar"
+                                Text="Limpar"
+                                BackgroundColor="#6B7280"
+                                TextColor="White"
+                                Clicked="OnLimparClicked" />
+
+                        <Button Grid.Column="2"
+                                x:Name="BtnExcluir"
+                                Text="Excluir"
+                                BackgroundColor="#DC2626"
+                                TextColor="White"
+                                IsEnabled="False"
+                                Clicked="OnExcluirClicked" />
+                    </Grid>
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Lista de Produtos Cadastrados -->
+            <Border Stroke="#D0D7DE"
+                    StrokeThickness="1"
+                    BackgroundColor="White"
+                    Padding="16"
+                    StrokeShape="RoundRectangle 12">
+                <VerticalStackLayout Spacing="10">
+                    <Grid ColumnDefinitions="*,Auto">
+                        <Label Text="Produtos Cadastrados"
+                               FontSize="18"
+                               FontAttributes="Bold"
+                               TextColor="#1F2937" />
+                        <Label x:Name="LblTotalProdutos"
+                               Grid.Column="1"
+                               Text="0 registro(s)"
+                               FontSize="13"
+                               VerticalOptions="Center"
+                               TextColor="#6B7280" />
+                    </Grid>
+
+                    <Label Text="Toque em um produto na lista para editar ou excluir:"
+                           FontSize="12"
+                           TextColor="#6B7280" />
+
+                    <CollectionView x:Name="CvProdutos"
+                                    SelectionMode="Single"
+                                    SelectionChanged="OnProdutoSelecionado"
+                                    EmptyView="Nenhum produto cadastrado até o momento.">
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate x:DataType="models:Produto">
+                                <Border Stroke="#E5E7EB"
+                                        StrokeThickness="1"
+                                        BackgroundColor="#F9FAFB"
+                                        Padding="12"
+                                        Margin="0,4"
+                                        StrokeShape="RoundRectangle 8">
+                                    <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12">
+                                        <Border Grid.Column="0"
+                                                BackgroundColor="#D1FAE5"
+                                                Padding="10,6"
+                                                VerticalOptions="Center"
+                                                StrokeShape="RoundRectangle 6">
+                                            <Label Text="{Binding CodigoProduto, StringFormat='#{0}'}"
+                                                   FontAttributes="Bold"
+                                                   TextColor="#047857" />
+                                        </Border>
+
+                                        <VerticalStackLayout Grid.Column="1" Spacing="2">
+                                            <Label Text="{Binding NomeProduto}"
+                                                   FontSize="16"
+                                                   FontAttributes="Bold"
+                                                   TextColor="#111827" />
+                                            <Label Text="{Binding Tipo, StringFormat='Tipo: {0}'}"
+                                                   FontSize="13"
+                                                   TextColor="#4B5563" />
+                                            <Label Text="{Binding QtdEstoque, StringFormat='Estoque: {0} un.'}"
+                                                   FontSize="13"
+                                                   TextColor="#4B5563" />
+                                        </VerticalStackLayout>
+
+                                        <VerticalStackLayout Grid.Column="2"
+                                                             VerticalOptions="Center"
+                                                             HorizontalOptions="End">
+                                            <Label Text="{Binding Preco, StringFormat='{0:C2}'}"
+                                                   FontSize="15"
+                                                   FontAttributes="Bold"
+                                                   TextColor="#059669"
+                                                   HorizontalOptions="End" />
+                                            <Label Text="Editar ➔"
+                                                   FontSize="12"
+                                                   TextColor="#059669"
+                                                   HorizontalOptions="End" />
+                                        </VerticalStackLayout>
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+                </VerticalStackLayout>
+            </Border>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

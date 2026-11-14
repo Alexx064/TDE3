@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!--
+  AppShell: Define a estrutura de navegação principal do aplicativo (Requisito 1 da TDE).
+  Permite navegar entre o Menu Principal, Cadastro de Clientes, Cadastro de Produtos e Compra.
+-->
+<Shell
+    x:Class="GestaoComercialApp.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:local="clr-namespace:GestaoComercialApp"
+    xmlns:views="clr-namespace:GestaoComercialApp.Views"
+    Title="SQLApp - Gestão Comercial">
+
+    <TabBar>
+        <ShellContent
+            Title="Menu Principal"
+            ContentTemplate="{DataTemplate local:MainPage}"
+            Route="MainPage" />
+
+        <ShellContent
+            Title="Clientes"
+            ContentTemplate="{DataTemplate views:ClientesPage}"
+            Route="ClientesPage" />
+
+        <ShellContent
+            Title="Produtos"
+            ContentTemplate="{DataTemplate views:ProdutosPage}"
+            Route="ProdutosPage" />
+
+        <ShellContent
+            Title="Compra"
+            ContentTemplate="{DataTemplate views:ComprasPage}"
+            Route="ComprasPage" />
+    </TabBar>
+
+</Shell>

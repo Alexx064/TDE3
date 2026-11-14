@@ -1,0 +1,110 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<!--
+  MainPage.xaml: Tela de Menu Principal (Requisito 1 da TDE).
+  Dá acesso direto às páginas de Cadastro de Clientes, Cadastro de Produtos e Compra,
+  além de exibir o resumo de registros no banco SQLite.
+-->
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="GestaoComercialApp.MainPage"
+             Title="Menu Principal"
+             BackgroundColor="#F5F7FA">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="16" MaximumWidthRequest="800">
+
+            <!-- Cabeçalho da Aplicação -->
+            <Border StrokeThickness="0"
+                    BackgroundColor="#1E3A8A"
+                    Padding="20"
+                    StrokeShape="RoundRectangle 12">
+                <VerticalStackLayout Spacing="6">
+                    <Label Text="SQLApp – Gestão Comercial"
+                           FontSize="22"
+                           FontAttributes="Bold"
+                           TextColor="White" />
+                    <Label Text="TDE – Banco de Dados Relacional .NET MAUI (SQLite)"
+                           FontSize="13"
+                           TextColor="#BFDBFE" />
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Painel de Contadores do Banco de Dados Local -->
+            <Grid ColumnDefinitions="*,*,*" ColumnSpacing="10">
+                <Border Grid.Column="0" Stroke="#DBEAFE" BackgroundColor="White" Padding="12" StrokeShape="RoundRectangle 10">
+                    <VerticalStackLayout Spacing="2" HorizontalOptions="Center">
+                        <Label x:Name="LblQtdClientes" Text="0" FontSize="22" FontAttributes="Bold" HorizontalOptions="Center" TextColor="#2563EB" />
+                        <Label Text="Clientes" FontSize="12" HorizontalOptions="Center" TextColor="#4B5563" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border Grid.Column="1" Stroke="#D1FAE5" BackgroundColor="White" Padding="12" StrokeShape="RoundRectangle 10">
+                    <VerticalStackLayout Spacing="2" HorizontalOptions="Center">
+                        <Label x:Name="LblQtdProdutos" Text="0" FontSize="22" FontAttributes="Bold" HorizontalOptions="Center" TextColor="#059669" />
+                        <Label Text="Produtos" FontSize="12" HorizontalOptions="Center" TextColor="#4B5563" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border Grid.Column="2" Stroke="#EDE9FE" BackgroundColor="White" Padding="12" StrokeShape="RoundRectangle 10">
+                    <VerticalStackLayout Spacing="2" HorizontalOptions="Center">
+                        <Label x:Name="LblQtdCompras" Text="0" FontSize="22" FontAttributes="Bold" HorizontalOptions="Center" TextColor="#7C3AED" />
+                        <Label Text="Compras" FontSize="12" HorizontalOptions="Center" TextColor="#4B5563" />
+                    </VerticalStackLayout>
+                </Border>
+            </Grid>
+
+            <Label Text="Selecione um módulo abaixo:"
+                   FontSize="16"
+                   FontAttributes="Bold"
+                   TextColor="#1F2937" />
+
+            <!-- Botão 1: Cadastro de Clientes -->
+            <Border Stroke="#D0D7DE" BackgroundColor="White" Padding="16" StrokeShape="RoundRectangle 10">
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="1. Cadastro de Clientes" FontSize="17" FontAttributes="Bold" TextColor="#1D4ED8" />
+                    <Label Text="CRUD completo da tabela Cliente (CodigoCliente, Nome, RG, Telefone)." FontSize="13" TextColor="#4B5563" />
+                    <Button Text="Abrir Cadastro de Clientes"
+                            BackgroundColor="#2563EB"
+                            TextColor="White"
+                            FontAttributes="Bold"
+                            Clicked="OnIrParaClientesClicked" />
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Botão 2: Cadastro de Produtos -->
+            <Border Stroke="#D0D7DE" BackgroundColor="White" Padding="16" StrokeShape="RoundRectangle 10">
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="2. Cadastro de Produtos" FontSize="17" FontAttributes="Bold" TextColor="#047857" />
+                    <Label Text="CRUD completo da tabela Produto (CodigoProduto, NomeProduto, Tipo, Preço, QtdEstoque)." FontSize="13" TextColor="#4B5563" />
+                    <Button Text="Abrir Cadastro de Produtos"
+                            BackgroundColor="#059669"
+                            TextColor="White"
+                            FontAttributes="Bold"
+                            Clicked="OnIrParaProdutosClicked" />
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Botão 3: Compra e Itens da Compra -->
+            <Border Stroke="#D0D7DE" BackgroundColor="White" Padding="16" StrokeShape="RoundRectangle 10">
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="3. Compra (e Itens da Compra)" FontSize="17" FontAttributes="Bold" TextColor="#6D28D9" />
+                    <Label Text="CRUD completo das tabelas Compra e ItemCompra com relacionamentos (1:N) e atualização de estoque." FontSize="13" TextColor="#4B5563" />
+                    <Button Text="Abrir Página de Compra"
+                            BackgroundColor="#7C3AED"
+                            TextColor="White"
+                            FontAttributes="Bold"
+                            Clicked="OnIrParaComprasClicked" />
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Botão Auxiliar para Apresentação -->
+            <Button Text="Carregar Dados de Exemplo (Para Apresentação)"
+                    BackgroundColor="#374151"
+                    TextColor="White"
+                    Margin="0,6,0,0"
+                    Clicked="OnCarregarDadosExemploClicked" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

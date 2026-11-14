@@ -1,0 +1,74 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<!--
+		  TargetFrameworks configurado para executar diretamente no Visual Studio:
+		  1) Windows (net10.0-windows10.0.19041.0) como alvo inicial para execução imediata com F5
+		  2) Android (net10.0-android) para execução em Emulador ou Dispositivo Mobile Android
+		-->
+		<TargetFrameworks Condition="$([MSBuild]::IsOSPlatform('windows'))">net10.0-windows10.0.19041.0;net10.0-android</TargetFrameworks>
+		<TargetFrameworks Condition="!$([MSBuild]::IsOSPlatform('windows'))">net10.0-android</TargetFrameworks>
+
+		<OutputType>Exe</OutputType>
+		<RootNamespace>GestaoComercialApp</RootNamespace>
+		<UseMaui>true</UseMaui>
+		<SingleProject>true</SingleProject>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<Nullable>enable</Nullable>
+
+		<!-- Geração de código XAML em tempo de compilação -->
+		<MauiXamlInflator>SourceGen</MauiXamlInflator>
+
+		<!-- Evita falha de concorrência do MSBuild ao resolver assemblies do Android -->
+		<_AndroidBuildRuntimeIdentifiersInParallel>false</_AndroidBuildRuntimeIdentifiersInParallel>
+
+		<!-- Suprime avisos de auditoria offline/NuGet para manter a Lista de Erros do Visual Studio limpa -->
+		<NuGetAudit>false</NuGetAudit>
+		<NoWarn>$(NoWarn);NU1701;NU1903;NU1900</NoWarn>
+
+		<!-- Nome de exibição do Aplicativo -->
+		<ApplicationTitle>SQLApp - Gestão Comercial</ApplicationTitle>
+
+		<!-- Identificador do Pacote -->
+		<ApplicationId>com.companyname.gestaocomercialapp</ApplicationId>
+
+		<!-- Versão -->
+		<ApplicationDisplayVersion>1.0</ApplicationDisplayVersion>
+		<ApplicationVersion>1</ApplicationVersion>
+
+		<!-- Permite executar no Windows sem exigir certificado MSIX -->
+		<WindowsPackageType>None</WindowsPackageType>
+
+		<SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'android'">21.0</SupportedOSPlatformVersion>
+		<SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'windows'">10.0.17763.0</SupportedOSPlatformVersion>
+		<TargetPlatformMinVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'windows'">10.0.17763.0</TargetPlatformMinVersion>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<!-- Ícone do App -->
+		<MauiIcon Include="Resources\AppIcon\appicon.svg" ForegroundFile="Resources\AppIcon\appiconfg.svg" Color="#512BD4" />
+
+		<!-- Splash Screen -->
+		<MauiSplashScreen Include="Resources\Splash\splash.svg" Color="#512BD4" BaseSize="128,128" />
+
+		<!-- Imagens -->
+		<MauiImage Include="Resources\Images\*" />
+		<MauiImage Update="Resources\Images\dotnet_bot.png" Resize="True" BaseSize="300,185" />
+
+		<!-- Fontes -->
+		<MauiFont Include="Resources\Fonts\*" />
+
+		<!-- Arquivos brutos -->
+		<MauiAsset Include="Resources\Raw\**" LogicalName="%(RecursiveDir)%(Filename)%(Extension)" />
+	</ItemGroup>
+
+	<!-- Pacotes NuGet exigidos na TDE para acesso ao SQLite e Relacionamentos -->
+	<ItemGroup>
+		<PackageReference Include="Microsoft.Maui.Controls" Version="$(MauiVersion)" />
+		<PackageReference Include="Microsoft.Extensions.Logging.Debug" Version="10.0.0" />
+		<PackageReference Include="sqlite-net-pcl" Version="1.9.172" />
+		<PackageReference Include="SQLiteNetExtensions.Async" Version="2.1.0" />
+		<PackageReference Include="SQLitePCLRaw.bundle_green" Version="2.1.10" />
+	</ItemGroup>
+
+</Project>

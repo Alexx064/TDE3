@@ -1,0 +1,335 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:models="clr-namespace:GestaoComercialApp.Models"
+             x:Class="GestaoComercialApp.Views.ComprasPage"
+             Title="Gestão de Compras e Itens"
+             BackgroundColor="#F5F7FA">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="16" Spacing="16">
+
+            <!-- ===================================================
+                 SEÇÃO 1: CRUD DA TABELA COMPRA
+                 =================================================== -->
+            <Border Stroke="#D0D7DE"
+                    StrokeThickness="1"
+                    BackgroundColor="White"
+                    Padding="16"
+                    StrokeShape="RoundRectangle 12">
+                <VerticalStackLayout Spacing="12">
+                    <Label x:Name="LblTituloCompra"
+                           Text="1. Dados da Compra (Tabela Compra)"
+                           FontSize="19"
+                           FontAttributes="Bold"
+                           TextColor="#1F2937" />
+
+                    <Label x:Name="LblCodigoCompra"
+                           Text="Código da Compra: (Nova Compra)"
+                           FontSize="13"
+                           TextColor="#6B7280" />
+
+                    <VerticalStackLayout Spacing="4">
+                        <Label Text="Cliente *"
+                               FontSize="13"
+                               FontAttributes="Bold"
+                               TextColor="#374151" />
+                        <Picker x:Name="PckCliente"
+                                Title="Selecione um cliente cadastrado..."
+                                ItemDisplayBinding="{Binding ResumoDisplay}"
+                                TextColor="#111827" />
+                    </VerticalStackLayout>
+
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                        <VerticalStackLayout Grid.Column="0" Spacing="4">
+                            <Label Text="Data da Compra *"
+                                   FontSize="13"
+                                   FontAttributes="Bold"
+                                   TextColor="#374151" />
+                            <DatePicker x:Name="DpDataCompra"
+                                        Format="dd/MM/yyyy"
+                                        TextColor="#111827" />
+                        </VerticalStackLayout>
+
+                        <VerticalStackLayout Grid.Column="1" Spacing="4">
+                            <Label Text="Valor Total (R$)"
+                                   FontSize="13"
+                                   FontAttributes="Bold"
+                                   TextColor="#374151" />
+                            <Entry x:Name="TxtValorTotal"
+                                   Text="R$ 0,00"
+                                   IsReadOnly="True"
+                                   FontAttributes="Bold"
+                                   TextColor="#7C3AED" />
+                        </VerticalStackLayout>
+                    </Grid>
+
+                    <Grid ColumnDefinitions="*,*,*" ColumnSpacing="8" Margin="0,6,0,0">
+                        <Button Grid.Column="0"
+                                x:Name="BtnSalvarCompra"
+                                Text="Criar Compra"
+                                BackgroundColor="#7C3AED"
+                                TextColor="White"
+                                FontAttributes="Bold"
+                                Clicked="OnSalvarCompraClicked" />
+
+                        <Button Grid.Column="1"
+                                x:Name="BtnNovaCompra"
+                                Text="Nova / Limpar"
+                                BackgroundColor="#6B7280"
+                                TextColor="White"
+                                Clicked="OnNovaCompraClicked" />
+
+                        <Button Grid.Column="2"
+                                x:Name="BtnExcluirCompra"
+                                Text="Excluir Compra"
+                                BackgroundColor="#DC2626"
+                                TextColor="White"
+                                IsEnabled="False"
+                                Clicked="OnExcluirCompraClicked" />
+                    </Grid>
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- ===================================================
+                 SEÇÃO 2: CRUD DA TABELA ITEMCOMPRA
+                 =================================================== -->
+            <Border x:Name="BorderItensCompra"
+                    Stroke="#C4B5FD"
+                    StrokeThickness="2"
+                    BackgroundColor="White"
+                    Padding="16"
+                    StrokeShape="RoundRectangle 12">
+                <VerticalStackLayout Spacing="12">
+                    <Label x:Name="LblTituloItem"
+                           Text="2. Itens da Compra (Tabela ItemCompra)"
+                           FontSize="19"
+                           FontAttributes="Bold"
+                           TextColor="#5B21B6" />
+
+                    <Label x:Name="LblStatusCompraItens"
+                           Text="Crie ou selecione uma compra abaixo para gerenciar seus itens."
+                           FontSize="13"
+                           TextColor="#6B7280" />
+
+                    <VerticalStackLayout x:Name="PainelFormularioItem"
+                                         IsEnabled="False"
+                                         Spacing="10">
+
+                        <Label x:Name="LblCodigoItem"
+                               Text="Item: (Novo Item)"
+                               FontSize="12"
+                               TextColor="#6B7280" />
+
+                        <VerticalStackLayout Spacing="4">
+                            <Label Text="Produto *"
+                                   FontSize="13"
+                                   FontAttributes="Bold"
+                                   TextColor="#374151" />
+                            <Picker x:Name="PckProduto"
+                                    Title="Selecione um produto..."
+                                    ItemDisplayBinding="{Binding ResumoDisplay}"
+                                    SelectedIndexChanged="OnProdutoOuQuantidadeAlterada"
+                                    TextColor="#111827" />
+                        </VerticalStackLayout>
+
+                        <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                            <VerticalStackLayout Grid.Column="0" Spacing="4">
+                                <Label Text="Quantidade *"
+                                       FontSize="13"
+                                       FontAttributes="Bold"
+                                       TextColor="#374151" />
+                                <Entry x:Name="TxtQuantidadeItem"
+                                       Placeholder="Ex: 2"
+                                       Keyboard="Numeric"
+                                       TextChanged="OnProdutoOuQuantidadeAlterada"
+                                       TextColor="#111827" />
+                            </VerticalStackLayout>
+
+                            <VerticalStackLayout Grid.Column="1" Spacing="4">
+                                <Label Text="Valor Parcial (R$)"
+                                       FontSize="13"
+                                       FontAttributes="Bold"
+                                       TextColor="#374151" />
+                                <Entry x:Name="TxtValorParcial"
+                                       Text="R$ 0,00"
+                                       IsReadOnly="True"
+                                       FontAttributes="Bold"
+                                       TextColor="#059669" />
+                            </VerticalStackLayout>
+                        </Grid>
+
+                        <Grid ColumnDefinitions="*,*,*" ColumnSpacing="8" Margin="0,4,0,0">
+                            <Button Grid.Column="0"
+                                    x:Name="BtnSalvarItem"
+                                    Text="Adicionar Item"
+                                    BackgroundColor="#059669"
+                                    TextColor="White"
+                                    FontAttributes="Bold"
+                                    Clicked="OnSalvarItemClicked" />
+
+                            <Button Grid.Column="1"
+                                    x:Name="BtnLimparItem"
+                                    Text="Limpar Item"
+                                    BackgroundColor="#6B7280"
+                                    TextColor="White"
+                                    Clicked="OnLimparItemClicked" />
+
+                            <Button Grid.Column="2"
+                                    x:Name="BtnExcluirItem"
+                                    Text="Remover Item"
+                                    BackgroundColor="#DC2626"
+                                    TextColor="White"
+                                    IsEnabled="False"
+                                    Clicked="OnExcluirItemClicked" />
+                        </Grid>
+                    </VerticalStackLayout>
+
+                    <BoxView HeightRequest="1" Color="#E5E7EB" Margin="0,4" />
+
+                    <Label Text="Itens desta Compra (toque em um item para editar ou remover):"
+                           FontSize="13"
+                           FontAttributes="Bold"
+                           TextColor="#374151" />
+
+                    <CollectionView x:Name="CvItensCompra"
+                                    SelectionMode="Single"
+                                    SelectionChanged="OnItemCompraSelecionado"
+                                    EmptyView="Nenhum item adicionado a esta compra.">
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate x:DataType="models:ItemCompra">
+                                <Border Stroke="#E5E7EB"
+                                        StrokeThickness="1"
+                                        BackgroundColor="#F9FAFB"
+                                        Padding="10"
+                                        Margin="0,3"
+                                        StrokeShape="RoundRectangle 8">
+                                    <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="10">
+                                        <Border Grid.Column="0"
+                                                BackgroundColor="#EDE9FE"
+                                                Padding="8,4"
+                                                VerticalOptions="Center"
+                                                StrokeShape="RoundRectangle 6">
+                                            <Label Text="{Binding CodigoItem, StringFormat='Item #{0}'}"
+                                                   FontSize="12"
+                                                   FontAttributes="Bold"
+                                                   TextColor="#5B21B6" />
+                                        </Border>
+
+                                        <VerticalStackLayout Grid.Column="1" Spacing="2">
+                                            <Label Text="{Binding NomeProduto}"
+                                                   FontSize="15"
+                                                   FontAttributes="Bold"
+                                                   TextColor="#111827" />
+                                            <Label Text="{Binding Quantidade, StringFormat='Quantidade: {0} un.'}"
+                                                   FontSize="12"
+                                                   TextColor="#4B5563" />
+                                        </VerticalStackLayout>
+
+                                        <VerticalStackLayout Grid.Column="2"
+                                                             VerticalOptions="Center"
+                                                             HorizontalOptions="End">
+                                            <Label Text="{Binding ValorParcial, StringFormat='{0:C2}'}"
+                                                   FontSize="14"
+                                                   FontAttributes="Bold"
+                                                   TextColor="#059669"
+                                                   HorizontalOptions="End" />
+                                            <Label Text="Editar ➔"
+                                                   FontSize="11"
+                                                   TextColor="#5B21B6"
+                                                   HorizontalOptions="End" />
+                                        </VerticalStackLayout>
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- ===================================================
+                 SEÇÃO 3: LISTA DE COMPRAS REALIZADAS (READ / SELEÇÃO)
+                 =================================================== -->
+            <Border Stroke="#D0D7DE"
+                    StrokeThickness="1"
+                    BackgroundColor="White"
+                    Padding="16"
+                    StrokeShape="RoundRectangle 12">
+                <VerticalStackLayout Spacing="10">
+                    <Grid ColumnDefinitions="*,Auto">
+                        <Label Text="3. Histórico de Compras"
+                               FontSize="18"
+                               FontAttributes="Bold"
+                               TextColor="#1F2937" />
+                        <Label x:Name="LblTotalCompras"
+                               Grid.Column="1"
+                               Text="0 compra(s)"
+                               FontSize="13"
+                               VerticalOptions="Center"
+                               TextColor="#6B7280" />
+                    </Grid>
+
+                    <Label Text="Toque em uma compra para visualizar/editar seus dados e seus itens:"
+                           FontSize="12"
+                           TextColor="#6B7280" />
+
+                    <CollectionView x:Name="CvCompras"
+                                    SelectionMode="Single"
+                                    SelectionChanged="OnCompraSelecionada"
+                                    EmptyView="Nenhuma compra registrada até o momento.">
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate x:DataType="models:Compra">
+                                <Border Stroke="#E5E7EB"
+                                        StrokeThickness="1"
+                                        BackgroundColor="#F9FAFB"
+                                        Padding="12"
+                                        Margin="0,4"
+                                        StrokeShape="RoundRectangle 8">
+                                    <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12">
+                                        <Border Grid.Column="0"
+                                                BackgroundColor="#F3E8FF"
+                                                Padding="10,6"
+                                                VerticalOptions="Center"
+                                                StrokeShape="RoundRectangle 6">
+                                            <Label Text="{Binding CodigoCompra, StringFormat='#{0}'}"
+                                                   FontAttributes="Bold"
+                                                   TextColor="#6D28D9" />
+                                        </Border>
+
+                                        <VerticalStackLayout Grid.Column="1" Spacing="2">
+                                            <Label Text="{Binding NomeCliente}"
+                                                   FontSize="16"
+                                                   FontAttributes="Bold"
+                                                   TextColor="#111827" />
+                                            <Label Text="{Binding DataCompra, StringFormat='Data: {0:dd/MM/yyyy}'}"
+                                                   FontSize="13"
+                                                   TextColor="#4B5563" />
+                                            <Label Text="{Binding QuantidadeItens, StringFormat='Itens: {0}'}"
+                                                   FontSize="12"
+                                                   TextColor="#6B7280" />
+                                        </VerticalStackLayout>
+
+                                        <VerticalStackLayout Grid.Column="2"
+                                                             VerticalOptions="Center"
+                                                             HorizontalOptions="End">
+                                            <Label Text="{Binding ValorTotal, StringFormat='{0:C2}'}"
+                                                   FontSize="15"
+                                                   FontAttributes="Bold"
+                                                   TextColor="#7C3AED"
+                                                   HorizontalOptions="End" />
+                                            <Label Text="Gerenciar ➔"
+                                                   FontSize="12"
+                                                   TextColor="#7C3AED"
+                                                   HorizontalOptions="End" />
+                                        </VerticalStackLayout>
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+                </VerticalStackLayout>
+            </Border>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
